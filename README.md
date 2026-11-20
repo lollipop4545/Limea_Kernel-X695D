@@ -4,6 +4,16 @@ Custom Linux `4.14.186` kernel with full Docker/container support and `AnyKernel
 
 ---
 
+> [!WARNING]
+> **Experimental / Research Kernel — Not Ready for Daily Driver or Real Usage**
+>
+> This kernel was brought up from scratch on top of `MiCode/begonia-r-oss` without official Transsion/Infinix `X695D` kernel sources, primarily for **Docker/container research and hardware bring-up experimentation**.
+> - **Not ready for real/daily-driver usage**: Cameras, torch/flashlight, and the fingerprint sensor do not work, and power management, thermal behavior, and long-term stability have not been validated for production or daily use.
+> - **Target environment**: Tested against stock **Infinix X695D Android 11 (`V248`)** firmware (`boot_a`).
+> - **Flash at your own risk**: Always keep a full backup of your stock `boot`, `vbmeta`, `super`, and `nvram`/`nvdata` partitions before flashing.
+
+---
+
 ## Device Info
 
 - **Device**: Infinix Note 10 Pro (`Infinix-X695D` / `X695D-OP`, board `CY-X695-H854-D`)
