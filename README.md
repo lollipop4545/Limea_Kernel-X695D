@@ -1,4 +1,19 @@
-# Borzx-Docker Kernel for Infinix Note 10 Pro (`X695D`)
+# Limea Kernel for Infinix Note 10 Pro (`X695D`)
+
+```text
+  ██╗     ██╗███╗   ███╗███████╗ █████╗
+  ██║     ██║████╗ ████║██╔════╝██╔══██╗
+  ██║     ██║██╔████╔██║█████╗  ███████║
+  ██║     ██║██║╚██╔╝██║██╔══╝  ██╔══██║
+  ███████╗██║██║ ╚═╝ ██║███████╗██║  ██║
+  ╚══════╝╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝
+          L I M E A   K E R N E L   /   X695D
+  ─────────────────────────────────────────
+   Dev / Modder : Surakiat (Borzx)
+   GitHub / Web : @lollipop4545 | borzx.site
+   Base Kernel  : MiCode / begonia-r-oss
+```
+Formerly **Borzx-Docker Kernel**. Existing kernel release strings and ZIP names below retain their original identifiers.
 
 Custom Linux `4.14.186` kernel with full Docker/container support and `AnyKernel3` packaging for the **Infinix Note 10 Pro (`X695D` / `MT6785`)**, brought up cleanly on top of `MiCode/begonia-r-oss` without OEM kernel source from Transsion.
 
@@ -94,7 +109,7 @@ cd AnyKernel3 && zip -r9 ../Borzx-Docker-X695D-AnyKernel3.zip . -x "*.git*"
 
 ## Credits
 
-- **Surakiat Sittisomboon / Borzx** ([@lollipop4545](https://github.com/lollipop4545)) — Project owner, testing, and `Borzx-Docker` series
+- **Surakiat Sittisomboon / Borzx** ([@lollipop4545](https://github.com/lollipop4545)) — Project owner, testing, and **Limea Kernel** (formerly `Borzx-Docker`)
 - **Antigravity AI** — Clean-room `X695D` kernel bring-up, debugging, Docker config integration, and `AnyKernel3` adaptation
 - **Xiaomi / MiCode** — [`MiCode/begonia-r-oss`](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/begonia-r-oss) base `MT6785` `4.14.186` kernel tree
 - **osm0sis** — [`AnyKernel3`](https://github.com/osm0sis/AnyKernel3)
