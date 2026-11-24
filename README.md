@@ -109,7 +109,7 @@ cd AnyKernel3 && zip -r9 ../Borzx-Docker-X695D-AnyKernel3.zip . -x "*.git*"
 
 ## Credits
 
-- **Surakiat Sittisomboon / Borzx** ([@lollipop4545](https://github.com/lollipop4545)) — Project owner, testing, and **Limea Kernel** (formerly `Borzx-Docker`)
-- **Antigravity AI** — Clean-room `X695D` kernel bring-up, debugging, Docker config integration, and `AnyKernel3` adaptation
+- **Surakiat Sittisomboon / Borzx** ([@lollipop4545](https://github.com/lollipop4545) | [borzx.site](https://borzx.site)) — Creator, Lead Developer & Maintainer of **Limea Kernel** (architecture, `X695D` hardware bring-up & firmware extraction, Docker microserver design, device validation, and releases)
+- **Antigravity AI** — AI pair-programming & debugging assistant
 - **Xiaomi / MiCode** — [`MiCode/begonia-r-oss`](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/begonia-r-oss) base `MT6785` `4.14.186` kernel tree
 - **osm0sis** — [`AnyKernel3`](https://github.com/osm0sis/AnyKernel3)
