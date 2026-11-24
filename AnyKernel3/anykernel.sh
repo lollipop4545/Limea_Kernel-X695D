@@ -1,11 +1,11 @@
 ### AnyKernel3 Ramdisk Mod Script
 ## osm0sis @ xda-developers
-## Modified for Borzx-Docker Kernel (Infinix Note 10 Pro / X695D)
+## Modified for Limea Kernel by Surakiat Sittisomboon / Borzx (@lollipop4545 | https://borzx.site)
 
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=Borzx-Docker for Infinix Note 10 Pro (X695D)
+kernel.string=Limea Kernel v0.5.1-dev by @lollipop4545 (borzx.site) | Base: MiCode/begonia-r-oss
 do.devicecheck=1
 do.modules=0
 do.systemless=1
@@ -38,10 +38,20 @@ PATCH_VBMETA_FLAG=auto;
 # import functions/variables and setup patching - see for reference (DO NOT REMOVE)
 . tools/ak3-core.sh;
 
+ui_print '   _      ___  __  __  _____    _'
+ui_print '  | |    |_ _||  \/  || ____|  / \'
+ui_print '  | |     | | | |\/| ||  _|   / _ \'
+ui_print '  | |___  | | | |  | || |___ / ___ \'
+ui_print '  |_____||___||_|  |_||_____/_/   \_\'
+ui_print ' '
+ui_print '          K E R N E L'
+ui_print " "
 ui_print "-----------------------------------------"
-ui_print " Borzx-Docker Kernel for Infinix X695D"
-ui_print " Device    : Infinix Note 10 Pro (mt6785)"
+ui_print " Limea Kernel for Infinix Note 10 Pro (X695D)"
+ui_print " Developer : Surakiat (Borzx)"
 ui_print " GitHub    : github.com/lollipop4545"
+ui_print " Website   : borzx.site"
+ui_print " Base      : MiCode/begonia-r-oss"
 ui_print "-----------------------------------------"
 ui_print " "
 
@@ -49,6 +59,6 @@ ui_print " "
 ui_print "-> Unpacking boot image..."
 split_boot;
 
-ui_print "-> Flashing Borzx-Docker kernel..."
+ui_print "-> Flashing Limea Kernel..."
 flash_boot;
 ## end boot install
