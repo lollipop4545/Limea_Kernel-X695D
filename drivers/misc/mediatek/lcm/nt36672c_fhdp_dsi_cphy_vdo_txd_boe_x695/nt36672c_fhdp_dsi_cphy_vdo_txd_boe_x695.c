@@ -533,8 +533,7 @@ static int lcm_init_power_checked(void)
 
 static void lcm_init_power(void)
 {
-	if (lcm_init_power_checked())
-		is_power_suspend = true;
+	is_power_suspend = (lcm_init_power_checked() != 0);
 }
 
 static void lcm_suspend_power(void)

@@ -31,11 +31,11 @@ static void tran_audio_pulse_gpio(int gpio, int pulses)
 	int i;
 	unsigned long flags;
 
-	if (!gpio_is_valid(gpio))
+	if (!gpio_is_valid(gpio) || pulses <= 0)
 		return;
 
 	spin_lock_irqsave(&tran_extamp_lock, flags);
-	gpio_direction_output(gpio, 0);
+	gpio_set_value(gpio, 0);
 	udelay(2);
 	for (i = 0; i < pulses; i++) {
 		gpio_set_value(gpio, 0);
@@ -57,7 +57,8 @@ static void tran_audio_init(struct device *dev)
 	}
 	tran_extamp_gpio = of_get_named_gpio(np, "extamp_gpio", 0);
 	tran_dual_spk_gpio = of_get_named_gpio(np, "dual_speaker_gpio", 0);
-	if (of_property_read_u32(np, "extamp_mode", &tran_extamp_mode))
+	if (of_property_read_u32(np, "extamp_mode", &tran_extamp_mode) ||
+	    tran_extamp_mode == 0 || tran_extamp_mode > 16)
 		tran_extamp_mode = 2;
 	of_node_put(np);
 
@@ -219,11 +220,13 @@ static int mt6785_mt6359_spk_amp_event(struct snd_soc_dapm_widget *w,
 		tran_audio_pulse_gpio(tran_dual_spk_gpio, tran_extamp_mode);
 		break;
 	case SND_SOC_DAPM_PRE_PMD:
-		/* spk amp off control */
+		/* spk amp off control (1-wire PA needs >=500us low to latch off/reset mode) */
 		if (gpio_is_valid(tran_extamp_gpio))
 			gpio_set_value(tran_extamp_gpio, 0);
 		if (gpio_is_valid(tran_dual_spk_gpio))
 			gpio_set_value(tran_dual_spk_gpio, 0);
+		if (gpio_is_valid(tran_extamp_gpio) || gpio_is_valid(tran_dual_spk_gpio))
+			usleep_range(1000, 1500);
 		break;
 	default:
 		break;

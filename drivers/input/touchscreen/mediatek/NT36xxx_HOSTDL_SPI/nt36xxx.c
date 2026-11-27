@@ -165,29 +165,52 @@ Description:
 return:
 	n.a.
 *******************************************************/
+static void nvt_irq_disable_nosync(void)
+{
+	unsigned long flags;
+
+	if (ts->client->irq <= 0)
+		return;
+
+	spin_lock_irqsave(&ts->irq_lock, flags);
+	if (ts->irq_enabled) {
+		disable_irq_nosync(ts->client->irq);
+		ts->irq_enabled = false;
+	}
+	spin_unlock_irqrestore(&ts->irq_lock, flags);
+}
+
 static void nvt_irq_enable(bool enable)
 {
 	struct irq_desc *desc;
+	unsigned long flags;
+	bool need_sync = false;
 
 	if (ts->client->irq <= 0) {
 		NVT_ERR("invalid irq %d\n", ts->client->irq);
 		return;
 	}
 
+	spin_lock_irqsave(&ts->irq_lock, flags);
 	if (enable) {
 		if (!ts->irq_enabled) {
-			enable_irq(ts->client->irq);
 			ts->irq_enabled = true;
+			enable_irq(ts->client->irq);
 		}
 	} else {
 		if (ts->irq_enabled) {
-			disable_irq(ts->client->irq);
+			disable_irq_nosync(ts->client->irq);
 			ts->irq_enabled = false;
+			need_sync = true;
 		}
 	}
+	spin_unlock_irqrestore(&ts->irq_lock, flags);
+
+	if (need_sync)
+		synchronize_irq(ts->client->irq);
 
 	desc = irq_to_desc(ts->client->irq);
-	NVT_LOG("enable=%d, desc->depth=%d\n", enable, desc->depth);
+	NVT_LOG("enable=%d, desc->depth=%d\n", enable, desc ? desc->depth : -1);
 }
 
 /*******************************************************
@@ -1311,10 +1334,8 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
    if (nvt_wdt_fw_recovery(point_data)) {
        if (!bTouchIsAwake || !atomic_read(&ts->desired_awake)) {
            NVT_LOG("skip wdt recovery while asleep/suspending (%02X)\n", point_data[1]);
-           if (!nvt_gesture_flag && ts->irq_enabled) {
-               ts->irq_enabled = false;
-               disable_irq_nosync(ts->client->irq);
-           }
+           if (!nvt_gesture_flag)
+               nvt_irq_disable_nosync();
            goto XFER_ERROR;
        }
        NVT_ERR("Recover for fw reset, %02X (fail_cnt=%u)\n",
@@ -1329,10 +1350,7 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
            if (ts->wdt_recovery_fail_cnt >= 5) {
                NVT_ERR("wdt recovery failed %u times, quiescing touch IRQ (nosync)\n",
                        ts->wdt_recovery_fail_cnt);
-               if (ts->irq_enabled) {
-                   ts->irq_enabled = false;
-                   disable_irq_nosync(ts->client->irq);
-               }
+               nvt_irq_disable_nosync();
            }
        }
        goto XFER_ERROR;
@@ -1847,6 +1865,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 
 	mutex_init(&ts->lock);
 	mutex_init(&ts->xbuf_lock);
+	spin_lock_init(&ts->irq_lock);
 
 	//---eng reset before TP_RESX high
 	nvt_eng_reset();
@@ -2312,7 +2331,8 @@ static int32_t nvt_ts_suspend(struct device *dev)
 	mutex_lock(&ts->lock);
 
 #if !WAKEUP_GESTURE
-	nvt_irq_enable(false);
+	/* Avoid synchronous disable_irq while holding ts->lock (IRQ thread takes ts->lock) */
+	nvt_irq_disable_nosync();
 #endif
 
 #if NVT_TOUCH_ESD_PROTECT
@@ -2448,8 +2468,8 @@ static int32_t nvt_ts_resume(struct device *dev)
 
 	mutex_unlock(&ts->lock);
 
-	/* Re-enable IRQ outside ts->lock if previously quiesced */
-	if (!ts->irq_enabled)
+	/* Re-enable IRQ outside ts->lock if still awake and previously quiesced */
+	if (atomic_read(&ts->desired_awake))
 		nvt_irq_enable(true);
 
 	NVT_LOG("end\n");

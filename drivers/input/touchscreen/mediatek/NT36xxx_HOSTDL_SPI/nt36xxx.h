@@ -135,6 +135,7 @@ struct nvt_ts_data {
 	uint8_t rbuf[1025];
 	uint8_t *xbuf;
 	struct mutex xbuf_lock;
+	spinlock_t irq_lock;
 	bool irq_enabled;
 	struct workqueue_struct *event_wq;
 	struct work_struct resume_work;
